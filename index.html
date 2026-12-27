@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 20th Birthday, Jennifer Jane</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1b1f3b 0%, #3a2b4f 50%, #6a4c6e 100%);
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* 背景飘动的微光 */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 240, 200, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 230, 180, 0.9);
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.5);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* 毛玻璃祝福卡片 */
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 360px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      background: rgba(255, 223, 160, 0.2);
+      color: #ffe3b3;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #fff8eb;
+      text-shadow: 0 2px 10px rgba(255, 220, 150, 0.3);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 24px;
+      letter-spacing: 0.4px;
+      font-weight: 500;
+    }
+
+    .message {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #f6d38b, #e8b878);
+      color: #2c2038;
+      border: none;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(246, 211, 139, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .blessing-box {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeIn 0.8s ease;
+    }
+
+    .verse-content {
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: opacity 0.3s ease;
+    }
+
+    .verse {
+      font-size: 13.5px;
+      font-style: italic;
+      line-height: 1.75;
+      color: #ffe8c2;
+      margin-bottom: 10px;
+    }
+
+    .verse-ref {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .next-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffe8c2;
+      border: 1px solid rgba(255, 232, 194, 0.35);
+      padding: 8px 18px;
+      font-size: 12.5px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .next-btn:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .counter {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge">28 Dec 2026</div>
+    <h1>Happy 20th Birthday</h1>
+    <div class="subtitle">Jennifer Jane, My Beloved Wife 💞</div>
+
+    <p class="message">
+      Welcome to your brand new 20s.<br />
+      May this new chapter bring you peace,<br />
+      good health, and fewer worries.<br />
+      No pressure to reply right away—<br />
+      just take it easy and enjoy your special day.
+    </p>
+
+    <button class="btn" id="openBtn" onclick="openBlessings()">
+      Open Your Blessings ✨
+    </button>
+
+    <div class="blessing-box" id="blessingBox">
+      <div class="verse-content" id="verseContent">
+        <p class="verse" id="verseText"></p>
+        <div class="verse-ref" id="verseRef"></div>
+      </div>
+
+      <button class="next-btn" onclick="nextBlessing()">
+        Next Blessing →
+      </button>
+      <div class="counter" id="counter">1 / 5</div>
+    </div>
+
+    <div class="footer">Always keeping you in my prayers.</div>
+  </div>
+
+  <script>
+    const blessings = [
+      {
+        text: "“May the Lord bless you and keep you; may His face shine upon you and be gracious to you.”",
+        ref: "Numbers 6:24–25"
+      },
+      {
+        text: "“May God’s plans for your future always bring you peace, hope, and a bright path ahead.”",
+        ref: "Jeremiah 29:11"
+      },
+      {
+        text: "“May the Lord grant the good desires of your heart and guide all your plans.”",
+        ref: "Psalm 20:4"
+      },
+      {
+        text: "“May the Lord always watch over you and keep you safe wherever you go.”",
+        ref: "Psalm 121:7–8"
+      },
+      {
+        text: "“Praying that all goes well with you, and that you stay healthy in body and peaceful in heart.”",
+        ref: "3 John 1:2"
+      }
+    ];
+
+    let currentIndex = 0;
+
+    function createSparkles() {
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.animationDuration = (6 + Math.random() * 10) + 's';
+        s.style.animationDelay = (Math.random() * 8) + 's';
+        s.style.opacity = Math.random();
+        const size = 2 + Math.random() * 4;
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        document.body.appendChild(s);
+      }
+    }
+
+    function renderBlessing() {
+      const content = document.getElementById('verseContent');
+      content.style.opacity = 0;
+
+      setTimeout(() => {
+        document.getElementById('verseText').textContent = blessings[currentIndex].text;
+        document.getElementById('verseRef').textContent = blessings[currentIndex].ref;
+        document.getElementById('counter').textContent = (currentIndex + 1) + " / " + blessings.length;
+        content.style.opacity = 1;
+      }, 220);
+    }
+
+    function openBlessings() {
+      document.getElementById('blessingBox').style.display = 'block';
+      document.getElementById('openBtn').style.display = 'none';
+      renderBlessing();
+    }
+
+    function nextBlessing() {
+      currentIndex = (currentIndex + 1) % blessings.length;
+      renderBlessing();
+    }
+
+    createSparkles();
+  </script>
+
+</body>
+</html>
